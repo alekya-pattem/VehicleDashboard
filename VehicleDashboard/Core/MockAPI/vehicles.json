@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "name": "Simple One",
+    "model": "3.7 kWh",
+    "battery": 72,
+    "range": 118,
+    "speed": 45,
+    "odometer": 5420,
+    "status": "ONLINE",
+    "lastUpdated": "2026-09-07T10:30:00"
+  },
+  {
+    "id": 2,
+    "name": "Simple Dot One",
+    "model": "3.7 kWh",
+    "battery": 88,
+    "range": 141,
+    "speed": 32,
+    "odometer": 2185,
+    "status": "ONLINE",
+    "lastUpdated": "2026-09-07T10:28:15"
+  },
+  {
+    "id": 3,
+    "name": "Simple OneS",
+    "model": "3.7 kWh",
+    "battery": 19,
+    "range": 29,
+    "speed": 0,
+    "odometer": 8910,
+    "status": "OFFLINE",
+    "lastUpdated": "2026-09-07T08:12:40"
+  },
+  {
+    "id": 4,
+    "name": "Simple One Gen 1.5",
+    "model": "5.0 kWh",
+    "battery": 64,
+    "range": 152,
+    "speed": 58,
+    "odometer": 1430,
+    "status": "ONLINE",
+    "lastUpdated": "2026-09-07T10:29:45"
+  },
+  {
+    "id": 5,
+    "name": "Simple Fleet Cargo",
+    "model": "4.2 kWh",
+    "battery": 47,
+    "range": 74,
+    "speed": 0,
+    "odometer": 12460,
+    "status": "OFFLINE",
+    "lastUpdated": "2026-09-06T19:45:00"
+  }
+]
