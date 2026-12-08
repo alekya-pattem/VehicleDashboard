@@ -1,6 +1,6 @@
 # Vehicle Dashboard
 
-A two-screen SwiftUI iOS application for monitoring electric vehicle information.
+A two-screen SwiftUI iOS application that displays electric vehicle information.
 
 ## Requirements
 1. iOS 18+
