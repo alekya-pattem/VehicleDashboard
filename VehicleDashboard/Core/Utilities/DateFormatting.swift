@@ -1,6 +1,5 @@
 import Foundation
 
-/// Parses API timestamps (including ISO-8601 without timezone offset) and formats them for display.
 nonisolated enum DateFormatting {
     static func parseAPIDate(_ value: String?) -> Date? {
         guard let value = value?.trimmingCharacters(in: .whitespacesAndNewlines),

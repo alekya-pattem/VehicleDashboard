@@ -4,14 +4,11 @@ struct VehicleListView: View {
     
     //MARK: - Properties
     @StateObject private var viewModel  : VehicleListViewModel
-    private let makeDetailViewModel     : (Vehicle, @escaping (Vehicle) -> Void) -> VehicleDetailViewModel
+    private let vehicleService          : VehicleServiceProtocol
 
-    init(
-        viewModel: @autoclosure @escaping () -> VehicleListViewModel,
-        makeDetailViewModel: @escaping (Vehicle, @escaping (Vehicle) -> Void) -> VehicleDetailViewModel
-    ) {
-        _viewModel = StateObject(wrappedValue: viewModel())
-        self.makeDetailViewModel = makeDetailViewModel
+    init(vehicleService: VehicleServiceProtocol) {
+        self.vehicleService = vehicleService
+        _viewModel = StateObject(wrappedValue: VehicleListViewModel(vehicleService: vehicleService))
     }
 
     //MARK: - Body
@@ -24,7 +21,9 @@ struct VehicleListView: View {
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Vehicle.self) { vehicle in
                 VehicleDetailView(
-                    viewModel: makeDetailViewModel(vehicle) { updated in
+                    vehicle         : vehicle,
+                    vehicleService  : vehicleService,
+                    onVehicleUpdated: { updated in
                         viewModel.updateVehicle(updated)
                     }
                 )
@@ -103,13 +102,5 @@ struct VehicleListView: View {
 }
 
 #Preview {
-    VehicleListView(
-        viewModel: AppDependencies.shared.makeVehicleListViewModel(),
-        makeDetailViewModel: { vehicle, onUpdated in
-            AppDependencies.shared.makeVehicleDetailViewModel(
-                vehicle: vehicle,
-                onVehicleUpdated: onUpdated
-            )
-        }
-    )
+    VehicleListView(vehicleService: AppDependencies.shared.vehicleService)
 }

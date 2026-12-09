@@ -1,8 +1,8 @@
 import SwiftUI
 
 struct ErrorStateView: View {
-    let error: NetworkError
-    let onRetry: () -> Void
+    let error   : NetworkError
+    let onRetry : () -> Void
 
     private var iconName: String {
         error.isNetworkLoss ? "wifi.slash" : "exclamationmark.triangle"

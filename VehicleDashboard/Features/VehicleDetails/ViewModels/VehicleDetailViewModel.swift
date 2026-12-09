@@ -5,12 +5,12 @@ import Combine
 final class VehicleDetailViewModel: ObservableObject {
     
     //MARK: - Properties
-    @Published private(set) var vehicle            : Vehicle
-    @Published private(set) var isButtonRefreshing = false
-    @Published private(set) var refreshError       : NetworkError?
-    private var isRequestInFlight = false
-    private let vehicleService    : VehicleServiceProtocol
-    private let onVehicleUpdated  : ((Vehicle) -> Void)?
+    @Published var vehicle              : Vehicle
+    @Published var isButtonRefreshing   = false
+    @Published var refreshError         : NetworkError?
+    private var isRequestInFlight       = false
+    private let vehicleService          : VehicleServiceProtocol
+    private let onVehicleUpdated        : ((Vehicle) -> Void)?
 
     init(
         vehicle: Vehicle,

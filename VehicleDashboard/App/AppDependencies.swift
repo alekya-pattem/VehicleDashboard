@@ -16,21 +16,4 @@ final class AppDependencies {
             self.vehicleService = VehicleService(networkClient: apiClient)
         }
     }
-
-    @MainActor
-    func makeVehicleListViewModel() -> VehicleListViewModel {
-        VehicleListViewModel(vehicleService: vehicleService)
-    }
-
-    @MainActor
-    func makeVehicleDetailViewModel(
-        vehicle: Vehicle,
-        onVehicleUpdated: ((Vehicle) -> Void)? = nil
-    ) -> VehicleDetailViewModel {
-        VehicleDetailViewModel(
-            vehicle: vehicle,
-            vehicleService: vehicleService,
-            onVehicleUpdated: onVehicleUpdated
-        )
-    }
 }

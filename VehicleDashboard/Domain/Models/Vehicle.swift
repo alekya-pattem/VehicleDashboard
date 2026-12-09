@@ -1,15 +1,15 @@
 import Foundation
 
 struct Vehicle: Decodable, Identifiable, Hashable, Sendable {
-    let vehicleID: Int?
-    let name: String?
-    let model: String?
-    let battery: Int?
-    let range: Int?
-    let speed: Int?
-    let odometer: Int?
-    let status: String?
-    let lastUpdated: String?
+    let vehicleID   : Int?
+    let name        : String?
+    let model       : String?
+    let battery     : Int?
+    let range       : Int?
+    let speed       : Int?
+    let odometer    : Int?
+    let status      : String?
+    let lastUpdated : String?
 
     private let fallbackID = UUID()
 

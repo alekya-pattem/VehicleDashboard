@@ -5,11 +5,11 @@ import Combine
 final class VehicleListViewModel: ObservableObject {
     
     //MARK: - Properties
-    @Published private(set) var vehicles     : [Vehicle] = []
-    @Published private(set) var isLoading    = false
-    @Published private(set) var initialError : NetworkError?
-    @Published private(set) var refreshError : NetworkError?
-    private let vehicleService               : VehicleServiceProtocol
+    @Published var vehicles     : [Vehicle] = []
+    @Published var isLoading    = false
+    @Published var initialError : NetworkError?
+    @Published var refreshError : NetworkError?
+    private let vehicleService  : VehicleServiceProtocol
 
     init(vehicleService: VehicleServiceProtocol) {
         self.vehicleService = vehicleService

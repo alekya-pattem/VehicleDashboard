@@ -1,9 +1,9 @@
 import SwiftUI
 
 struct NetworkErrorBanner: View {
-    let error: NetworkError
-    let onRetry: () -> Void
-    let onDismiss: () -> Void
+    let error       : NetworkError
+    let onRetry     : () -> Void
+    let onDismiss   : () -> Void
 
     var body: some View {
         HStack(spacing: 12) {

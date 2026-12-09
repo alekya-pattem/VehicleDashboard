@@ -9,8 +9,18 @@ struct VehicleDetailView: View {
         GridItem(.flexible(), spacing: 12)
     ]
 
-    init(viewModel: @autoclosure @escaping () -> VehicleDetailViewModel) {
-        _viewModel = StateObject(wrappedValue: viewModel())
+    init(
+        vehicle: Vehicle,
+        vehicleService: VehicleServiceProtocol,
+        onVehicleUpdated: ((Vehicle) -> Void)? = nil
+    ) {
+        _viewModel = StateObject(
+            wrappedValue: VehicleDetailViewModel(
+                vehicle: vehicle,
+                vehicleService: vehicleService,
+                onVehicleUpdated: onVehicleUpdated
+            )
+        )
     }
 
     //MARK: - Body
@@ -127,19 +137,18 @@ struct VehicleDetailView: View {
 #Preview {
     NavigationStack {
         VehicleDetailView(
-            viewModel: AppDependencies.shared.makeVehicleDetailViewModel(
-                vehicle: Vehicle(
-                    vehicleID: 1,
-                    name: "Simple One",
-                    model: "3.7 kWh",
-                    battery: 72,
-                    range: 118,
-                    speed: 45,
-                    odometer: 5420,
-                    status: "ONLINE",
-                    lastUpdated: "2026-09-07T10:30:00"
-                )
-            )
+            vehicle: Vehicle(
+                vehicleID: 1,
+                name: "Simple One",
+                model: "3.7 kWh",
+                battery: 72,
+                range: 118,
+                speed: 45,
+                odometer: 5420,
+                status: "ONLINE",
+                lastUpdated: "2026-09-07T10:30:00"
+            ),
+            vehicleService: AppDependencies.shared.vehicleService
         )
     }
 }
